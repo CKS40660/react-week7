@@ -7,6 +7,11 @@ import Cart from "./views/front/Cart";
 import NotFound from "./views/front/NotFound";
 import Checkout from "./views/front/Checkout";
 import Login from "./views/admin/Login";
+import Product from "./views/admin/ProductAdmin";
+import AdminLayout from "./layout/AdminLayout";
+import AdminOrder from "./views/admin/AdminOrder";
+import AdminApp from "./views/admin/AdminApp";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export const router = createHashRouter([
   {
@@ -35,9 +40,27 @@ export const router = createHashRouter([
           },
         ],
       },
+    ],
+  },
+  {
+    path: "login",
+    element: <Login />,
+  },
+  {
+    path: "admin",
+    element: (
+      <ProtectedRoute>
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
+    children: [
       {
-        path: "login",
-        element: <Login />,
+        path: "product",
+        element: <AdminApp />,
+      },
+      {
+        path: "order",
+        element: <AdminOrder />,
       },
     ],
   },

@@ -23,7 +23,8 @@ function Login() {
       const { token, expired } = rep.data;
       document.cookie = `hexToken=${token};expires=${new Date(expired)};`;
       axios.defaults.headers.common.Authorization = `${token}`;
-      navigate("/product");
+      //要改成後台連結
+      navigate("/admin/product");
       reset();
     } catch (error) {
       console.error(error.response);
@@ -32,7 +33,7 @@ function Login() {
   return (
     <div className="container w-50 text-start">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <h2 className="text-center">登入</h2>
+        <h2 className="text-center">後台登入</h2>
         <div className="mb-3">
           <label>帳號</label>
           <input
@@ -74,6 +75,14 @@ function Login() {
           登入
         </button>
       </form>
+
+      <button
+        type="button"
+        className="btn btn-link mt-3"
+        onClick={() => navigate("/")}
+      >
+        回前台首頁
+      </button>
     </div>
   );
 }

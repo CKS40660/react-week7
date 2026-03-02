@@ -23,7 +23,7 @@ function FrontendLayout() {
             </ul>
             <div>
               <Link className="nav-link" to="login">
-                登入
+                登入後台
               </Link>
             </div>
           </div>

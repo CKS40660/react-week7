@@ -28,30 +28,28 @@ function Products() {
         {products.map((product) => {
           const { category, content, id, price, imageUrl, title } = product;
           return (
-            <>
-              <div className=" col g-3" key={id}>
-                <div className="card h-100">
-                  <img src={imageUrl} className="card-img-top" alt="" />
-                  <div className="card-body ">
-                    <h5 className="card-title">
-                      {title}
-                      <small className="badge text-bg-primary ms-2">
-                        {category}
-                      </small>
-                    </h5>
-                    <p className="card-text">{content}</p>
-                    <p>價格：{price}</p>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => openSingleProduct(id)}
-                    >
-                      察看更多
-                    </button>
-                  </div>
+            <div className=" col g-3" key={id}>
+              <div className="card h-100">
+                <img src={imageUrl} className="card-img-top" alt="" />
+                <div className="card-body ">
+                  <h5 className="card-title">
+                    {title}
+                    <small className="badge text-bg-primary ms-2">
+                      {category}
+                    </small>
+                  </h5>
+                  <p className="card-text">{content}</p>
+                  <p>價格：{price}</p>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => openSingleProduct(id)}
+                  >
+                    察看更多
+                  </button>
                 </div>
               </div>
-            </>
+            </div>
           );
         })}
       </div>

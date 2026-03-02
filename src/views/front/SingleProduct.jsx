@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { InfinitySpin, RotatingLines } from "react-loader-spinner";
+import { useDispatch } from "react-redux";
+import { createAsyncMessage } from "../../slice/messageSlice";
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 const API_PATH = import.meta.env.VITE_API_PATH;
@@ -10,6 +12,7 @@ function SingleProduct() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const modalRef = useRef(null);
+  const dispatch = useDispatch();
 
   const [loadingCartId, setLoadingCartId] = useState(null);
 
@@ -51,11 +54,10 @@ function SingleProduct() {
       const response = await axios.post(`${API_BASE}/api/${API_PATH}/cart`, {
         data,
       });
-      console.log(response.data);
-      // modalRef.current.show();
-      // 過1秒再hide
+      dispatch(createAsyncMessage(response.data));
     } catch (error) {
       console.error(error.response);
+      dispatch(createAsyncMessage(error.response.data));
     } finally {
       setLoadingCartId(null);
     }

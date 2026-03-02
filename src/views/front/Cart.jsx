@@ -75,8 +75,9 @@ function Cart() {
           {!isCheckoutPage && (
             <button
               type="button"
-              className="btn btn-outline-danger"
+              className={`btn btn-outline-danger ${cartProducts.length === 0 ? "d-none" : ""}`}
               onClick={openDelAlert}
+              disabled={cartProducts.length === 0}
             >
               清空購物車
             </button>
@@ -114,7 +115,7 @@ function Cart() {
                   <th scope="row">{product.title}</th>
                   <td className="d-flex justify-content-center ">
                     <div
-                      class="input-group mb-3 text-center"
+                      className="input-group mb-3 text-center"
                       style={{ width: "150px" }}
                     >
                       {!isCheckoutPage ? (
@@ -166,12 +167,24 @@ function Cart() {
         </table>
         <div className="d-flex mb-5">
           {!isCheckoutPage && (
-            <Link to="checkout" className="btn btn-primary ms-auto d-block">
+            <Link
+              to={cartProducts.length === 0 ? "#" : "checkout"}
+              className={`btn ms-auto d-block ${
+                cartProducts.length === 0
+                  ? "btn-secondary disabled"
+                  : "btn-primary"
+              }`}
+              onClick={(e) => {
+                if (cartProducts.length === 0) {
+                  e.preventDefault();
+                }
+              }}
+            >
               前往結帳
             </Link>
           )}
         </div>
-        <Outlet context={{ getCart }}></Outlet>
+        <Outlet context={{ getCart, cartProducts }}></Outlet>
         <div className="modal fade" tabIndex="-1" ref={modalRef}>
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">

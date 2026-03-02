@@ -13,7 +13,7 @@ function Checkout() {
     formState: { errors },
   } = useForm({ mode: "onChange" });
 
-  const { getCart } = useOutletContext();
+  const { getCart, cartProducts } = useOutletContext();
   const onSubmit = async (formData) => {
     try {
       const { name, email, tel, address, message } = formData;
@@ -123,7 +123,13 @@ function Checkout() {
             />
           </div>
           <div className="d-flex">
-            <button type="submit" className="btn btn-primary ms-auto">
+            <button
+              type="submit"
+              className={`btn ms-auto ${
+                cartProducts.length === 0 ? "btn-secondary" : "btn-primary"
+              }`}
+              disabled={cartProducts.length === 0}
+            >
               送出訂單
             </button>
           </div>
